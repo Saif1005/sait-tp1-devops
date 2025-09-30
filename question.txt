@@ -1,0 +1,39 @@
+1. Comment cette architecture respecte-t-elle SRP (Single Responsibility Principle) ? 
+
+Réponce :
+ 1) Le SRP stipule qu'une classe doit avoir une seule responsabilité, 
+c'est-à-dire qu'elle doit être responsable d'une seule partie de la fonctionnalité du programme.
+2)Dans cette architecture : 
+  - la class DataLoader est uniquement responsable du charger des données 
+  - La classe Vectorizer est responsable de la transformation des textes en vecteurs.
+  -Les classes LogisticModel et NaiveBayesModel sont responsables de l'entraînement et de la prédiction pour leurs modèles respectifs
+  -La classe Evaluator est responsable de l'évaluation des prédictions.
+  -La classe SpamPipeline orchestre le pipeline en utilisant les autres classes
+3) Chaque classe a une responsabilité unique et bien définie, ce qui respecte le principe SRP.
+
+2. Comment appliquer OCP (Open/Closed Principle) pour ajouter un nouveau modèle (par ex. SVM) ?
+
+Réponce : 
+1 ) Le OCP stipule qu'une classe doit être ouverte à l'extension mais fermée à la modification. 
+Cela signifie que nous devrions pouvoir ajouter de nouvelles fonctionnalités sans modifier le code existant
+
+2) Dans cette architecture :
+   - Pour ajouter un nouveau modèle comme SVM, 
+   il suffit de créer une nouvelle classe SVMModel qui implémente l'interface IModel.
+
+
+   - Aucun changement n'est nécessaire dans les autres classes (SpamPipeline, Evaluator, etc.), 
+   car elles dépendent de l'interface IModel et non des implémentations concrètes.
+
+
+  Ainsi, le code existant reste inchangé, et le principe OCP est respecté.
+
+3.   Pourquoi Evaluator doit dépendre d’une interface et non d’une classe concrète ? Quel est le principe respecté dans ce cas ?
+
+
+Réponce :  
+1) L'Evaluator devrait dépendre d'une interface pour respecter le DIP (Dependency Inversion Principle), 
+qui stipule que les modules de haut niveau ne doivent pas dépendre des modules de bas niveau, mais des abstractions.
+
+2) Si l'Evaluator dépend d'une interface (par exemple, une interface IMetric pour les métriques), il devient possible de remplacer ou d'ajouter de nouvelles métriques (comme F1-score, Precision, etc.) sans modifier la classe Evaluator
+cela rend le système plus flexible et extensible, tout en respectant le principe DIP.
